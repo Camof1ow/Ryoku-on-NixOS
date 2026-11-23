@@ -178,7 +178,7 @@ let
         inherit description;
         homepage = "https://github.com/Ryoku-dev/ryoku-arch";
         license = pkgs.lib.licenses.gpl3Only;
-        platforms = [ "x86_64-linux" ];
+        platforms = [ "x86_64-linux" "aarch64-linux" ];
       };
     };
 
@@ -215,7 +215,7 @@ let
       description = "Combined Ryoku Qt/QML module tree";
       homepage = "https://github.com/Ryoku-dev/ryoku-arch";
       license = pkgs.lib.licenses.gpl3Only;
-      platforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" "aarch64-linux" ];
     };
   } ''
     mkdir -p "$out/${qmlRoot}/Ryoku"
@@ -254,7 +254,7 @@ let
       description = "Complete Ryoku desktop runtime bundle";
       homepage = "https://github.com/Ryoku-dev/ryoku-arch";
       license = pkgs.lib.licenses.gpl3Only;
-      platforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" "aarch64-linux" ];
     };
 
     # The NixOS bridge comes first: it owns its privileged command names.
@@ -269,7 +269,6 @@ let
       ryostore
       livewall
       ryogami
-      skwdPaper
       qmkHid
       waifu2x
       desktopData
@@ -277,7 +276,7 @@ let
       wmNiri
       helpers
       qml
-    ];
+    ] ++ pkgs.lib.optional (skwdPaper != null) skwdPaper;
   };
 in
 {
