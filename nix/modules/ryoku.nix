@@ -1102,11 +1102,16 @@ in
 
     # This cache also serves the NixOS closure published by nix-cache.yml;
     # using it does not install the optional Ryotunes application.
+    # arm64 포크는 CI(zenbook-a14-iso.yml)가 빌드 결과를 ryoku-arm 캐시에 올린다.
     nix.settings = lib.mkIf cfg.binaryCache.enable {
-      substituters = lib.mkAfter [ "https://ryotunes.cachix.org" ];
-      trusted-public-keys = lib.mkAfter [
+      substituters = lib.mkAfter ([
+        "https://ryotunes.cachix.org"
+      ] ++ lib.optional pkgs.stdenv.hostPlatform.isAarch64 "https://ryoku-arm.cachix.org");
+
+      trusted-public-keys = lib.mkAfter ([
         "ryotunes.cachix.org-1:QNocajCsVm/IAMb8LPOWJi72XwqiexW9ec0UqeXLpGs="
-      ];
+      ] ++ lib.optional pkgs.stdenv.hostPlatform.isAarch64
+        "ryoku-arm.cachix.org-1:IBvBuhs6b5jCptOS/vzEWhNXxg36TBKWJYHanaTsWR4=");
     };
 
     # Nixpkgs wraps gsr-kms-server with the narrow capability upstream expects.
