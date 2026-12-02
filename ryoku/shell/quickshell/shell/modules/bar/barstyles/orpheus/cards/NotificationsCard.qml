@@ -34,7 +34,7 @@ K.Sheet {
         const history = Notifs.history || [];
         for (let index = 0; index < history.length; ++index) {
             const notification = history[index];
-            const name = String(notification.appName || "System").trim() || "System";
+            const name = String(Notifs.displayName(notification) || "System").trim() || "System";
             const key = name.toLocaleLowerCase();
             let group = byName[key];
             if (!group) {
