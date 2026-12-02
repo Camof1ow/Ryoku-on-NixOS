@@ -23,7 +23,7 @@ Item {
     readonly property string summary: notification
         ? String(notification.summary || notification.appName || "Notification") : "Notification"
     readonly property string bodyLine: {
-        const body = notification ? String(notification.body || "") : "";
+        const body = notification ? Notifs.displayBody(notification) : "";
         return body.split(/\r?\n/)[0].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     }
     readonly property real textRoom: Math.max(1, Math.min(
