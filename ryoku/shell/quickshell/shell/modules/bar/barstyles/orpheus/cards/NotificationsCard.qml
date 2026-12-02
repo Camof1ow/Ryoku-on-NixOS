@@ -362,7 +362,7 @@ K.Sheet {
                                         K.Label {
                                             width: parent.width
                                             visible: text.length > 0
-                                            text: String(notificationRow.notification.body || "")
+                                            text: Notifs.displayBody(notificationRow.notification)
                                             role: "body"
                                             tone: "dim"
                                             wrapMode: Text.WrapAtWordBoundaryOrAnywhere

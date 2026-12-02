@@ -160,7 +160,7 @@ Rectangle {
         id: bodyMeasure
         visible: false
         width: card.width - Theme.paddingMd * 2 * card.us
-        text: card.n().body || ""
+        text: Notifs.displayBody(card.n())
         font.family: Theme.fontPrimary
         font.pixelSize: Theme.fontSm * card.us
         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -336,8 +336,8 @@ Rectangle {
         // compact and collapsed, full once expanded (or in the history panel).
         Text {
             width: parent.width
-            visible: (card.n().body || "").length > 0
-            text: card.n().body || ""
+            visible: Notifs.displayBody(card.n()).length > 0
+            text: Notifs.displayBody(card.n())
             color: Theme.onSurfaceVariant
             font.family: Theme.fontPrimary
             font.pixelSize: Theme.fontSm * card.us

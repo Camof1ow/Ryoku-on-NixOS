@@ -106,9 +106,17 @@ Singleton {
             && (a.body || "") === (b.body || "");
     }
     readonly property var webAppNames: ({ "app.slack.com": "Slack" })
+    function webAppName(n) {
+        const body = String(n?.body || "");
+        const cut = body.indexOf("\n\n");
+        return cut < 0 ? "" : (root.webAppNames[body.slice(0, cut).replace(/<[^>]*>/g, "")] || "");
+    }
     function displayName(n) {
-        const site = String(n?.body || "").split("\n\n")[0];
-        return root.webAppNames[site] || n?.appName || "";
+        return root.webAppName(n) || n?.appName || "";
+    }
+    function displayBody(n) {
+        const body = String(n?.body || "");
+        return root.webAppName(n) ? body.slice(body.indexOf("\n\n") + 2) : body;
     }
     function isKdeConnectNotification(n) {
         if (!(Config.phone?.enabled ?? false))
