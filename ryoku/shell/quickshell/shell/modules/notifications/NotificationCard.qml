@@ -222,7 +222,7 @@ Rectangle {
                 anchors.right: timeLabel.left
                 anchors.rightMargin: Theme.paddingSm * card.us
                 anchors.verticalCenter: parent.verticalCenter
-                text: card.n().appName || ""
+                text: Notifs.displayName(card.n())
                 color: Theme.onSurfaceVariant
                 font.family: Theme.fontPrimary
                 font.pixelSize: Theme.fontSm * card.us

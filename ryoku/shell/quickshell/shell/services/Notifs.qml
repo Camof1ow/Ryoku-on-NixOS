@@ -105,6 +105,11 @@ Singleton {
             && (a.summary || "") === (b.summary || "")
             && (a.body || "") === (b.body || "");
     }
+    readonly property var webAppNames: ({ "app.slack.com": "Slack" })
+    function displayName(n) {
+        const site = String(n?.body || "").split("\n\n")[0];
+        return root.webAppNames[site] || n?.appName || "";
+    }
     function isKdeConnectNotification(n) {
         if (!(Config.phone?.enabled ?? false))
             return false
