@@ -44,7 +44,7 @@ var (
 		preview: "Preview.qml",
 		// The shell's modules/launcher/catalog.json.
 		builtins: map[string]bool{
-			"main": true, "hero": true, "okshell": true, "kairos": true, "spotlight": true, "python": true,
+			"main": true, "hero": true, "okshell": true, "kairos": true, "spotlight": true, "python": true, "43pr": true,
 		},
 		views: launcherViews,
 	}

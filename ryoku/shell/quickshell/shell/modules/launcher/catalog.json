@@ -62,6 +62,14 @@
       "entrypoint": "variants/python/Main.qml",
       "preview": "variants/python/Preview.qml",
       "capabilities": []
+    },
+    {
+      "id": "43pr",
+      "name": "43PR",
+      "description": "The 43PR launcher: a monochrome card with recent-first apps, > to run a command, and clipboard history on Tab.",
+      "entrypoint": "variants/43pr/Main.qml",
+      "preview": "variants/43pr/Preview.qml",
+      "capabilities": []
     }
   ]
 }
