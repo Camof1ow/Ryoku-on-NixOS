@@ -57,6 +57,8 @@ function defaultConfig(menuCatalog) {
             weather: { anchor: "right", minWidth: 320, expansion: "never", widgets: ["weather"] },
             // the rail bell's history card; the left sidebar has no notices tab.
             notifications: { anchor: "right", minWidth: 360, expansion: "never", widgets: ["notifications"] },
+            // the clock card (calendar above weather) for bar styles that ask for it.
+            calendar: { anchor: "right", minWidth: 320, expansion: "never", widgets: ["clock"] },
         },
         surfaces: {},
     };
