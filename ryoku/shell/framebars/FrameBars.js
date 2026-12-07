@@ -55,6 +55,8 @@ function defaultConfig(menuCatalog) {
             wallpaper: { anchor: "bottom", minWidth: 1400, expansion: "always", widgets: ["theme", "wallpaper"] },
             theme: { anchor: "right", minWidth: 320, expansion: "never", widgets: ["theme"] },
             weather: { anchor: "right", minWidth: 320, expansion: "never", widgets: ["weather"] },
+            // the rail bell's history card; the left sidebar has no notices tab.
+            notifications: { anchor: "right", minWidth: 360, expansion: "never", widgets: ["notifications"] },
         },
         surfaces: {},
     };
