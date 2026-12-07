@@ -1,0 +1,100 @@
+{
+  "barStyle": "sumi",
+  "fontFamily": "JetBrainsMono NF",
+  "fontScale": 1,
+  "fontSize": 11,
+  "frameEnabled": true,
+  "frameOpacity": 0.7,
+  "frameCorner": 10,
+  "frameBars": {
+    "menus": {
+      "theme": {
+        "anchor": "right",
+        "expansion": "never",
+        "minWidth": 320,
+        "widgets": [
+          "theme"
+        ]
+      },
+      "wallpaper": {
+        "anchor": "bottom",
+        "expansion": "always",
+        "minWidth": 1400,
+        "widgets": [
+          "theme",
+          "wallpaper"
+        ]
+      },
+      "weather": {
+        "anchor": "right",
+        "expansion": "never",
+        "minWidth": 320,
+        "widgets": [
+          "weather"
+        ]
+      }
+    },
+    "rails": {
+      "bottom": {
+        "center": [],
+        "enabled": false,
+        "end": [],
+        "reveal": true,
+        "size": 32,
+        "start": []
+      },
+      "left": {
+        "bottom": [],
+        "center": [
+          "dock"
+        ],
+        "enabled": true,
+        "reveal": false,
+        "size": 44,
+        "top": []
+      },
+      "right": {
+        "bottom": [],
+        "center": [],
+        "enabled": false,
+        "reveal": true,
+        "size": 40,
+        "top": []
+      },
+      "top": {
+        "center": [
+          "clock"
+        ],
+        "enabled": true,
+        "end": [
+          "tray",
+          "notifications",
+          "network",
+          "bluetooth",
+          "audio-output",
+          "battery",
+          "shutdown"
+        ],
+        "reveal": true,
+        "size": 34,
+        "start": [
+          "quick-settings",
+          "workspaces"
+        ]
+      }
+    },
+    "style": "slate-frame",
+    "surfaces": {},
+    "version": 1
+  },
+  "theme": {
+    "attributes": {
+      "window_opacity": 0.7,
+      "sizing": {
+        "border_width": 1,
+        "radius_widget": 10,
+        "radius_window": 10
+      }
+    }
+  }
+}

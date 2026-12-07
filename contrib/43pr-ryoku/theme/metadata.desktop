@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=43PR
+Description=43PR monochrome lock screen ported to Ryoku qylock
+Author=port
+Copyright=(c) 2026
+License=MIT
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
