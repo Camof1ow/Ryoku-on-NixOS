@@ -1155,8 +1155,9 @@ Scope {
         readonly property int diameter: size > 0 ? size
             : Math.max(10, Math.min(root.panelThick - 4, Math.round(root.sz.icon * 1.5)))
         readonly property real stroke: Math.max(minStroke, diameter * strokeRatio)
-        property real shownLevel: Math.max(0, Math.min(1, level))
-        Behavior on shownLevel { NumberAnimation { duration: 250; easing.type: Easing.OutQuad } }
+        // No Behavior on the level: each 250 ms tween re-tessellated the curve
+        // every frame for all rings at once, about 13 % of a core (A/B 38 -> 24).
+        readonly property real shownLevel: Math.max(0, Math.min(1, level))
         implicitWidth: diameter; implicitHeight: diameter
         Shape {
             anchors.fill: parent; preferredRendererType: Shape.CurveRenderer; layer.enabled: true; layer.samples: 4
