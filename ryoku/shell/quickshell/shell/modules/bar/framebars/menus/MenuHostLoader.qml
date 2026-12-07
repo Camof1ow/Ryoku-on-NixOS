@@ -14,6 +14,7 @@ Loader {
     property bool open: false
     property int depth: 0
     property bool incubate: false
+    property real avail: 0
     readonly property bool contentReady: host.status === Loader.Ready
         && !!(host.item && host.item.loaded)
 
@@ -27,6 +28,7 @@ Loader {
         item.open = Qt.binding(() => host.open);
         item.depth = Qt.binding(() => host.depth);
         item.incubate = Qt.binding(() => host.incubate);
+        item.avail = Qt.binding(() => host.avail);
     }
 
     Connections {

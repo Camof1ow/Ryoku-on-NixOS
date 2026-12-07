@@ -17,6 +17,8 @@ Item {
     property real scale: 1
     property int depth: 0
     property bool incubate: false
+    // Height of the band when this widget is a side menu's only widget, else 0.
+    property real avail: 0
     signal requestClose()
 
     implicitWidth: loader.item ? loader.item.implicitWidth : 0
@@ -73,7 +75,7 @@ Item {
     Component { id: dividerComponent; MenuDivider { scale: root.scale } }
     Component { id: spacerComponent; MenuSpacer { scale: root.scale } }
     Component { id: clockComponent; MenuClock { width: root.width; s: root.scale; open: root.open } }
-    Component { id: notificationsComponent; MenuNotifications { width: root.width; height: implicitHeight; s: root.scale; open: root.open } }
+    Component { id: notificationsComponent; MenuNotifications { width: root.width; height: root.avail > 0 ? root.avail : implicitHeight; s: root.scale; open: root.open } }
     Component { id: networkComponent; MenuNetwork { width: root.width; s: root.scale; open: root.open } }
     Component { id: bluetoothComponent; MenuBluetooth { width: root.width; s: root.scale; open: root.open } }
     Component { id: audioInputComponent; MenuAudioInput { width: root.width; s: root.scale; open: root.open } }

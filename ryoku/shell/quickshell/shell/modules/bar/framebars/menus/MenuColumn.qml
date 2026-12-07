@@ -67,6 +67,7 @@ Item {
                     onContentReadyChanged: ++root.readinessRevision
                     // A sole widget owns the whole band; stacked widgets keep
                     // natural heights.
+                    avail: root.widgets.length === 1 ? root.height - root.pad * 2 : 0
                     onRequestClose: root.requestClose()
                 }
             }
