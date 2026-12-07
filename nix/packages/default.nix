@@ -13,6 +13,20 @@
 let
   qmlRoot = "lib/qt-6/qml";
 
+  # The Qt QML modules ryoku-qs puts on QML_IMPORT_PATH. Quickshell reads
+  # QML_IMPORT_PATH as a replacement for its own default path, so a child
+  # that spawns `qs` needs these alongside the Ryoku modules.
+  qtQmlPath = pkgs.lib.makeSearchPath qmlRoot [
+    pkgs.qt6.qtdeclarative
+    pkgs.qt6.qtmultimedia
+    pkgs.qt6.qtquick3d
+    pkgs.qt6.qtwayland
+    pkgs.qt6.qt5compat
+    pkgs.qt6.qtsvg
+    pkgs.qt6.qtimageformats
+    pkgs.kdePackages.kirigami.unwrapped
+  ];
+
   shell = import ./ryoku-shell.nix {
     inherit pkgs src;
   };
@@ -101,7 +115,7 @@ let
   };
 
   ryostore = import ./ryoku-ryostore.nix {
-    inherit pkgs src;
+    inherit pkgs src qml qtQmlPath;
   };
 
   ryomotion = import ./ryoku-ryomotion.nix {

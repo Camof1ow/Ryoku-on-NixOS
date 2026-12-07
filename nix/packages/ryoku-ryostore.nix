@@ -1,4 +1,4 @@
-{ pkgs, src }:
+{ pkgs, src, qml, qtQmlPath }:
 
 pkgs.stdenv.mkDerivation {
   pname = "ryoku-ryostore";
@@ -8,6 +8,7 @@ pkgs.stdenv.mkDerivation {
 
   nativeBuildInputs = [
     pkgs.go
+    pkgs.makeWrapper
   ];
 
   buildPhase = ''
@@ -28,11 +29,21 @@ pkgs.stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p "$out/bin"
+    mkdir -p "$out/bin" "$out/libexec"
 
     install -Dm755 \
       ryostore \
-      "$out/bin/ryostore"
+      "$out/libexec/ryostore"
+
+    # ryostore starts `qs -c ryostore` for its own window. On NixOS the
+    # plain `qs` on PATH has no Ryoku QML modules, so give the child the
+    # same import environment as ryoku-qs.
+    makeWrapper \
+      "$out/libexec/ryostore" \
+      "$out/bin/ryostore" \
+      --prefix QML_IMPORT_PATH : "${qml}/lib/qt-6/qml:${qtQmlPath}" \
+      --prefix QML2_IMPORT_PATH : "${qml}/lib/qt-6/qml:${qtQmlPath}" \
+      --prefix QT_PLUGIN_PATH : "${pkgs.qt6.qtimageformats}/lib/qt-6/plugins:${pkgs.qt6.qtbase}/lib/qt-6/plugins"
 
     runHook postInstall
   '';
