@@ -12,7 +12,8 @@ QtObject {
         { "id": "qsbar", "name": "QS Bar", "desc": "The configurable module bar.", "installed": true, "unavailable": false },
         { "id": "chroma", "name": "Chroma", "desc": "A vivid compact status bar.", "installed": true, "unavailable": false },
         { "id": "kairos", "name": "Kairos", "desc": "A centered editorial bar.", "installed": true, "unavailable": false },
-        { "id": "python", "name": "Python", "desc": "Serpantinum's morphing stage bar.", "installed": true, "unavailable": false }
+        { "id": "python", "name": "Python", "desc": "Serpantinum's morphing stage bar.", "installed": true, "unavailable": false },
+        { "id": "43pr", "name": "43PR", "desc": "43PR's monochrome strip bar.", "installed": true, "unavailable": false }
     ]
     property var items: builtins
     readonly property var chromaWidgets: [

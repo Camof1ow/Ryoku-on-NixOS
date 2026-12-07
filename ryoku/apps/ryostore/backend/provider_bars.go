@@ -197,6 +197,13 @@ func builtinBarStyles() []Item {
 		Tags:        []string{"bar", "panels", "plugins", "built-in"},
 		Installed:   true,
 		Metadata:    map[string]any{"scene": "Scene.qml", "core": true, "resourceTier": "heavy"},
+	}, {
+		ID: "43pr", Category: "barstyles", Name: "43PR",
+		Summary:     "Based on 43PR's dotfiles",
+		Description: "43PR's monochrome edge bar: a strip joined to a screen frame, drag-to-rearrange modules, rings for volume and battery, on Ryoku's window-manager seam.",
+		Tags:        []string{"strip", "frame", "built-in"},
+		Installed:   true,
+		Metadata:    map[string]any{"scene": "Scene.qml", "core": true, "resourceTier": "light"},
 	}}
 	return append(items, shimaItem())
 }
@@ -273,7 +280,7 @@ func (p barProvider) Install(ctx context.Context, id string) error {
 	if id == "iris" {
 		return installShima(ctx)
 	}
-	if id == "sumi" || id == "qsbar" || id == "chroma" || id == "orpheus" || id == "kairos" || id == "python" || id == "nomarchy" {
+	if id == "sumi" || id == "qsbar" || id == "chroma" || id == "orpheus" || id == "kairos" || id == "python" || id == "nomarchy" || id == "43pr" {
 		return fmt.Errorf("the built-in %s bar style is already installed", id)
 	}
 	reportProgress(ctx, "download", 0, 0)
@@ -292,7 +299,7 @@ func (p barProvider) Remove(ctx context.Context, id string) error {
 	if id == "iris" {
 		return removeShima(ctx)
 	}
-	if id == "sumi" || id == "qsbar" || id == "chroma" || id == "orpheus" || id == "kairos" || id == "python" || id == "nomarchy" {
+	if id == "sumi" || id == "qsbar" || id == "chroma" || id == "orpheus" || id == "kairos" || id == "python" || id == "nomarchy" || id == "43pr" {
 		return fmt.Errorf("the built-in %s bar style is not removable", id)
 	}
 	return removeProduct(ctx, "barstyles", id)

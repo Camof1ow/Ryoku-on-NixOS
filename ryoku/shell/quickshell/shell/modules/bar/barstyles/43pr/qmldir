@@ -1,0 +1,9 @@
+singleton Theme 1.0 Theme.qml
+singleton BarBus 1.0 BarBus.qml
+singleton IconTune 1.0 IconTune.qml
+singleton SystemStats 1.0 SystemStats.qml
+singleton BluetoothState 1.0 BluetoothState.qml
+Bar 1.0 Bar.qml
+ScreenFrame 1.0 ScreenFrame.qml
+StatsSubscription 1.0 StatsSubscription.qml
+RingGauge 1.0 RingGauge.qml
