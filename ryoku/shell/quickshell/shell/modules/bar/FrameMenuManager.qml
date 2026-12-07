@@ -136,7 +136,8 @@ Item {
         for (const anchor in mon) {
             const rec = mon[anchor];
             if (!rec) continue;
-            if (rec.id === "network") return "ondemand";
+            // network: Wi-Fi password; calendar: the day's event field
+            if (rec.id === "network" || rec.id === "calendar") return "ondemand";
             if (rec.kind && rec.kind !== "menu" && rec.id !== "voice" && rec.id !== "music" && rec.id !== "bluetooth" && rec.id !== "battery" && rec.id !== "network" && rec.id !== "sysmon" && rec.id !== "audio" && rec.id !== "screenshot") return "exclusive";
         }
         return "none";
