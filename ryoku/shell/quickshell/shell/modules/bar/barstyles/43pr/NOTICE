@@ -1,0 +1,21 @@
+43PR (ryoku/shell/quickshell/shell/modules/bar/barstyles/43pr/)
+
+43PR is a Ryoku bar style based on the bar of 43PR's Quickshell dotfiles
+(https://github.com/43PR/dotfiles, commit fcf97bd). Bar.qml, ScreenFrame.qml,
+BarBus.qml, IconTune.qml, SystemStats.qml, StatsSubscription.qml, RingGauge.qml,
+BluetoothState.qml and fonts/TablerIconsBar.ttf are taken from it; Theme.qml is
+cut down to the bar's palette.
+
+Changes from upstream:
+- Workspaces come from Ryoku's window-manager seam (niri) instead of Hyprland.
+- 43PR's settings window, side panel, notification centre, power menu and quick
+  actions are not ported; their buttons open the Ryoku Hub page, sidebar or
+  notification card doing the same job.
+- Do Not Disturb and the notification count follow Ryoku's notification server;
+  the night light goes through `ryoku wm act nightlight`.
+- The bar's settings file lives in ~/.local/state/ryoku/43pr/.
+- The tray popup has no Hyprland focus grab; its arrow closes it.
+- The palette is fixed to 43PR's default theme.
+
+43PR's dotfiles are released under the MIT License; LICENSE beside this file
+is its text.
