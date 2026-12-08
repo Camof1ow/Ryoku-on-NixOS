@@ -131,7 +131,7 @@ Scope {
         readonly property var musicPlayers: [
             "spotify", "spotifyd", "spotify_player", "spotify-launcher", "mpd", "mopidy", "cmus",
             "rhythmbox", "strawberry", "amberol", "lollypop", "deadbeef", "audacious",
-            "quodlibet", "clementine", "elisa", "youtube-music", "ncspot"
+            "quodlibet", "clementine", "elisa", "youtube-music", "ncspot", "ytm_player"
         ]
         readonly property var browserPlayers: [
             "firefox", "librewolf", "zen", "chromium", "chrome", "google-chrome", "brave",
