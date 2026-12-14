@@ -1,0 +1,42 @@
+diff --git a/src/wayland/windowmanager/windowset.cpp b/src/wayland/windowmanager/windowset.cpp
+index 74e273d..b6f5682 100644
+--- a/src/wayland/windowmanager/windowset.cpp
++++ b/src/wayland/windowmanager/windowset.cpp
+@@ -75,7 +75,11 @@ void WindowsetManager::onServerCommit() {
+ 	// Projections are created/destroyed around windowsets to avoid any nulls making it
+ 	// to the qml engine.
+ 
+-	Qt::beginPropertyUpdateGroup();
++	// No property update group here or in WlWindowset::commitImpl(): Qt (checked through 6.12)
++	// notifies a grouped property's observers through a stale list head when a dependent
++	// binding reallocates its dependency observers on re-evaluation. The projection windowset
++	// bindings depend on every windowset's projection and grow when a windowset is created,
++	// so a group crashed in Qt::endPropertyUpdateGroup() on output hotplug.
+ 
+ 	auto* wm = WindowManager::instance();
+ 	auto windowsets = wm->bWindowsets.value();
+@@ -118,8 +122,6 @@ void WindowsetManager::onServerCommit() {
+ 
+ 	wm->bWindowsets = windowsets;
+ 	wm->bWindowsetProjections = projections;
+-
+-	Qt::endPropertyUpdateGroup();
+ }
+ 
+ void WindowsetManager::onWindowsetCreated(impl::Workspace* workspace) {
+@@ -154,7 +156,6 @@ WlWindowset::WlWindowset(WindowsetManager* manager, impl::Workspace* impl)
+ }
+ 
+ void WlWindowset::commitImpl() {
+-	Qt::beginPropertyUpdateGroup();
+ 	this->bId = this->impl->id;
+ 	this->bName = this->impl->name;
+ 	this->bCoordinates = this->impl->coordinates;
+@@ -165,7 +166,6 @@ void WlWindowset::commitImpl() {
+ 	this->bCanDeactivate = this->impl->canDeactivate;
+ 	this->bCanSetProjection = this->impl->canAssign;
+ 	this->bProjection = this->manager()->projectionsByImpl.value(this->impl->group);
+-	Qt::endPropertyUpdateGroup();
+ }
+ 
+ void WlWindowset::activate() {

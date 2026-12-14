@@ -24,6 +24,10 @@ source = (args.install_source / "flake.nix").read_text()
 assert f'github:NixOS/nixpkgs/{expected["rev"]}' in source
 assert "overlays = [ (import ./quickshell-screencopy-overlay.nix) ]" in source
 assert (args.install_source / "quickshell-screencopy-overlay.nix").read_bytes() == args.overlay.read_bytes()
+for relative in sorted(set(re.findall(r"\./([A-Za-z0-9_.-]+\.patch)", args.overlay.read_text()))):
+    assert (args.install_source / relative).is_file(), (
+        f"Quickshell overlay patch is missing from the install source: {relative}"
+    )
 assert (args.install_source / "ryoku/ui/Singletons/Tokens.qml").read_bytes() == args.tokens.read_bytes()
 
 source_package = (args.install_source / "ryoku-shima.nix").read_text()
