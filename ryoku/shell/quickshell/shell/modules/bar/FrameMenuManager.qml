@@ -497,7 +497,12 @@ Item {
         }
         let local;
         if (ownerRect && ownerRect.width > 0 && ownerRect.height > 0) {
-            local = root.mapFromGlobal(ownerRect.x, ownerRect.y);
+            // Bar windows report global coords offset by their monitor's origin,
+            // but this overlay maps from global 0,0 on every monitor (mapped or
+            // not), so strip the monitor origin first; otherwise a trigger on any
+            // output right of or below the first lands off the area.
+            const scr = root.monitorScreen;
+            local = root.mapFromGlobal(ownerRect.x - (scr ? scr.x : 0), ownerRect.y - (scr ? scr.y : 0));
             if (local.x < 0 || local.y < 0 || local.x >= root.areaW || local.y >= root.areaH) return;
         } else {
             local = { x: root.areaW / 2, y: root.areaH / 2 };
